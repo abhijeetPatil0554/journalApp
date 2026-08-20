@@ -1,5 +1,6 @@
 package net.engineeringdigest.journalApp.Controller;
 
+import net.engineeringdigest.journalApp.Cache.AppCache;
 import net.engineeringdigest.journalApp.Entity.User;
 import net.engineeringdigest.journalApp.Services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,8 @@ public class AdminController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private AppCache appCache;
 
     @GetMapping("/all-users")
     public ResponseEntity<?> getAllUsers(){
@@ -30,4 +33,13 @@ public class AdminController {
     public void createUser(@RequestBody User user){
         userService.saveAdmin(user);
     }
+
+    @GetMapping("clear_app_cache")
+    public ResponseEntity<?> clearAppCache(){
+        appCache.init();
+        return new ResponseEntity<>("Clearing app cache ",HttpStatus.OK);
+    }
+
 }
+
+

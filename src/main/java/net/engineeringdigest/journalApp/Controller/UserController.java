@@ -1,6 +1,6 @@
 package net.engineeringdigest.journalApp.Controller;
 
-import net.engineeringdigest.journalApp.API.Response.weatherResponse;
+import net.engineeringdigest.journalApp.API.Response.WeatherResponse;
 import net.engineeringdigest.journalApp.Entity.User;
 import net.engineeringdigest.journalApp.Repository.UserRepo;
 import net.engineeringdigest.journalApp.Services.UserService;
@@ -48,7 +48,7 @@ public class UserController {
     @GetMapping
     public ResponseEntity<?> greetings() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        weatherResponse response = weatherService.getWeather("Mumbai");
+        WeatherResponse response = weatherService.getWeather("Mumbai");
         String greeting="";
         if (response != null) {
             greeting=", Weather feels like " + response.getCurrent().getFeelslike();

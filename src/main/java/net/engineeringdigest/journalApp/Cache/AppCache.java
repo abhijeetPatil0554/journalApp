@@ -3,7 +3,6 @@ package net.engineeringdigest.journalApp.Cache;
 import net.engineeringdigest.journalApp.Entity.ConfigJournalAppEntity;
 import net.engineeringdigest.journalApp.Repository.ConfigJournalAppRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;

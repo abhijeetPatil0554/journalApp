@@ -2,7 +2,7 @@ package net.engineeringdigest.journalApp.Services;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.engineeringdigest.journalApp.API.Response.weatherResponse;
+import net.engineeringdigest.journalApp.API.Response.WeatherResponse;
 
 import net.engineeringdigest.journalApp.Cache.AppCache;
 import net.engineeringdigest.journalApp.constants.Placeholders;
@@ -26,10 +26,23 @@ public class weatherService {
     @Autowired
     private AppCache appCache;
 
-    public weatherResponse getWeather(String city){
-    String finalAPI=appCache.APP_CACHE.get(AppCache.keys.weather_api.toString()).replace(Placeholders.CITY,city).replace(Placeholders.API_KEY,apiKey);
-    ResponseEntity<weatherResponse> response=restTemplate.exchange(finalAPI, HttpMethod.GET,null, weatherResponse.class);
-    weatherResponse body=response.getBody();
-    return body;
+    @Autowired
+    private RedisService redisService;
+
+    public WeatherResponse getWeather(String city){
+        String redisKey = "weather_of_" + city;
+    WeatherResponse weatherResponse= redisService.get(redisKey, WeatherResponse.class);
+    if(weatherResponse!=null){
+        return weatherResponse;
+    }else{
+         String finalAPI=appCache.APP_CACHE.get(AppCache.keys.weather_api.toString()).replace(Placeholders.API_KEY,apiKey).replace(Placeholders.CITY,city);
+         ResponseEntity<WeatherResponse> response=restTemplate.exchange(finalAPI, HttpMethod.GET,null, WeatherResponse.class);
+         WeatherResponse body=response.getBody();
+        if(body!=null){
+            redisService.set(redisKey, body,300L);
+         }
+         return body;
+     }
+
     }
 }

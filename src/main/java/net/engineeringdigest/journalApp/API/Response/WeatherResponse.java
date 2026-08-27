@@ -3,13 +3,14 @@ package net.engineeringdigest.journalApp.API.Response;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Getter
 @Setter
-
-public class weatherResponse{
+@Component
+public class WeatherResponse {
 
     public Current current;
 
